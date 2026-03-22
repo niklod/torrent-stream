@@ -1,0 +1,322 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #0f0f0f;
+  color: #e0e0e0;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #fff;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: #ccc;
+}
+
+/* Add form */
+.add-form {
+  margin-bottom: 2rem;
+}
+
+.add-form form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+#magnet-input {
+  flex: 1;
+  padding: 0.6rem 0.8rem;
+  background: #1e1e1e;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font-size: 0.875rem;
+  font-family: "SF Mono", "Fira Code", monospace;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+#magnet-input:focus {
+  border-color: #555;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  background: #374151;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+/* Player */
+#player-section {
+  margin-bottom: 2rem;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+#player {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  background: #000;
+  display: block;
+  object-fit: contain;
+}
+
+#player-title {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Custom player controls */
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  background: #111;
+  border-radius: 4px;
+}
+
+.ctrl-btn {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  background: #2a2a2a;
+  border-radius: 4px;
+  min-width: 2rem;
+}
+
+.ctrl-btn:hover {
+  background: #3a3a3a;
+}
+
+.ctrl-time {
+  font-size: 0.75rem;
+  color: #999;
+  white-space: nowrap;
+  font-family: "SF Mono", "Fira Code", monospace;
+  min-width: 2.8rem;
+  text-align: center;
+}
+
+.ctrl-seek {
+  flex: 1;
+  height: 4px;
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+.ctrl-volume {
+  width: 70px;
+  height: 4px;
+  accent-color: #9ca3af;
+  cursor: pointer;
+}
+
+.ctrl-select {
+  background: #2a2a2a;
+  color: #e0e0e0;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  max-width: 130px;
+}
+
+.ctrl-select:focus {
+  outline: none;
+  border-color: #666;
+}
+
+/* Fullscreen layout */
+#player-section:fullscreen,
+#player-section:-webkit-full-screen {
+  display: flex !important;
+  flex-direction: column;
+  background: #000;
+  padding: 0.5rem;
+  height: 100%;
+}
+
+#player-section:fullscreen #player-title,
+#player-section:-webkit-full-screen #player-title {
+  display: none;
+}
+
+#player-section:fullscreen #player,
+#player-section:-webkit-full-screen #player {
+  flex: 1;
+  max-height: none;
+  min-height: 0;
+  border-radius: 0;
+}
+
+#player-section:fullscreen .player-controls,
+#player-section:-webkit-full-screen .player-controls {
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#player-section:fullscreen.ctrl-visible .player-controls,
+#player-section:-webkit-full-screen.ctrl-visible .player-controls {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Torrent list */
+.torrent-list {
+  margin-top: 1rem;
+}
+
+.torrent-card {
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.torrent-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.torrent-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+  word-break: break-all;
+  color: #e0e0e0;
+}
+
+.torrent-file {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 0.2rem;
+}
+
+.torrent-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.btn-watch {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  background: #16a34a;
+}
+
+.btn-watch:hover {
+  background: #15803d;
+}
+
+.btn-delete {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  background: #7f1d1d;
+}
+
+.btn-delete:hover {
+  background: #991b1b;
+}
+
+.progress-bar-track {
+  background: #2a2a2a;
+  border-radius: 4px;
+  height: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.torrent-stats {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.empty {
+  color: #555;
+  font-size: 0.875rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.torrent-status {
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.torrent-status.fetching { color: #94a3b8; }
+.torrent-status.error-status { color: #f87171; }
+
+.spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid #334155;
+  border-top-color: #60a5fa;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

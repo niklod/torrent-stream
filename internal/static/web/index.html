@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torrent Stream</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Torrent Stream</h1>
+
+    <section class="add-form">
+      <form id="add-form">
+        <input
+          id="magnet-input"
+          type="text"
+          placeholder="magnet:?xt=urn:btih:..."
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="submit">Add</button>
+      </form>
+      <p id="add-error" class="error hidden"></p>
+    </section>
+
+    <section id="player-section" class="hidden">
+      <h2 id="player-title"></h2>
+      <video id="player" preload="metadata">
+        Your browser does not support HTML5 video.
+      </video>
+      <div class="player-controls">
+        <button id="btn-play-pause" class="ctrl-btn">&#9654;</button>
+        <span id="time-current" class="ctrl-time">0:00</span>
+        <input type="range" id="seek-bar" class="ctrl-seek" min="0" max="1000" value="0" step="1">
+        <span id="time-total" class="ctrl-time">0:00</span>
+        <button id="btn-mute" class="ctrl-btn">&#128266;</button>
+        <input type="range" id="volume-bar" class="ctrl-volume" min="0" max="100" value="100" step="1">
+        <select id="audio-track" class="ctrl-select hidden"></select>
+        <button id="btn-fullscreen" class="ctrl-btn">&#x26F6;</button>
+      </div>
+    </section>
+
+    <section class="torrent-list">
+      <h2>Active Torrents</h2>
+      <div id="torrent-list">
+        <p class="empty">No active torrents.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
